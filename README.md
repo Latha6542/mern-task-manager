@@ -201,13 +201,15 @@ The frontend was tested manually through the main workflows: creating a task, cl
   checked yourself, and the final outcome. Delete this comment when done.
 -->
 
+## AI development experience (Code0)
+
+I used the Code0 VS Code extension (Code-Zero agent) as an assistant for understanding, extending and testing the project. Code-Zero proposes a plan before changing anything, so I reviewed each plan before approving it and checked the results myself.
+
 | # | Development activity | How Code0 helped | What I verified independently | Outcome |
 | - | -------------------- | ---------------- | ----------------------------- | ------- |
-| 1 | _e.g. Understanding the project structure_ | | | |
-| 2 | _e.g. Generating the Mongoose schema / API routes_ | | | |
-| 3 | _e.g. Debugging the Jest/MongoDB connection error_ | | | |
-| 4 | _e.g. Writing integration tests_ | | | |
-| 5 | _e.g. Refactoring the edit form_ | | | |
+| 1 | Understanding the architecture and reviewing structure | Explained the request flow from `TaskForm.jsx` → `App.jsx` → `api/tasks.js` → Express route → controller → Mongoose → MongoDB, and reviewed the folder structure and error handling | Opened each file it referenced and traced the create-task flow myself; checked its points on server-side validation, the field allowlist, `validateObjectId.js` and `errorHandler.js` against the code | Confirmed the structure was sound and used its suggestions to choose the next improvement (pagination) |
+| 2 | Adding pagination to `GET /api/tasks` (API + UI) | Implemented `page` and `limit` query params (defaults 1 and 10, limit capped at 50), 400 errors for invalid values, a `{ tasks, total, page, pages }` response, and Previous/Next controls that reset to page 1 when filters change | Reviewed the plan before approving it; checked that filtering, search and sort are applied before pagination; tested the API with different `page`/`limit` values and confirmed invalid values return 400; tried the Previous/Next buttons in the browser | Pagination works end to end without breaking existing filters |
+| 3 | Updating tests for the new response shape | Updated the existing tests that expected a plain array and added tests for pagination and invalid parameters | Ran `npm test` (24 tests passing), plus client lint and production build | Test suite covers pagination and stays green |
 
 ## License
 
